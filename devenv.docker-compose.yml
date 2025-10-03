@@ -1,0 +1,26 @@
+services:
+  dev-arch:
+    image: ghcr.io/yuma140902/dev-arch:all
+    volumes:
+      - type: volume
+        source: git-data
+        target: /home/developer/.config/git
+      - type: volume
+        source: gh-credential
+        target: /home/developer/.config/gh
+      - type: volume
+        source: aws-credential
+        target: /home/developer/.aws
+      - type: volume
+        source: persist-data
+        target: /home/developer/persist
+    post_start:
+      - command: chown developer:developer /home/developer/persist
+    ports:
+      - 127.0.0.1:2222:22/tcp
+
+volumes:
+  git-data:
+  gh-credential:
+  aws-credential:
+  persist-data:
